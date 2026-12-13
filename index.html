@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101722" />
+    <meta name="description" content="Prenotazione familiare della Toyota Verso" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚙%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Verso Family</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Toyota Verso · famiglia</p>
+          <h1>Verso Family</h1>
+          <p class="subtitle">Prenota la macchina senza sovrapposizioni.</p>
+        </div>
+        <div class="car-badge" aria-label="Toyota Verso">🚙</div>
+      </header>
+
+      <section class="notice-card" id="notificationCard">
+        <div>
+          <strong>Attiva le notifiche</strong>
+          <p>Ricevi gli aggiornamenti sulle prenotazioni e il promemoria della domenica.</p>
+        </div>
+        <button class="button button-light" id="enableNotifications">Attiva</button>
+      </section>
+
+      <section class="toolbar">
+        <button class="icon-button" id="previousWeek" aria-label="Settimana precedente">‹</button>
+        <div>
+          <p class="section-label">Calendario</p>
+          <h2 id="weekTitle">Questa settimana</h2>
+        </div>
+        <button class="icon-button" id="nextWeek" aria-label="Settimana successiva">›</button>
+      </section>
+
+      <section class="week-grid" id="weekGrid" aria-live="polite"></section>
+
+      <section class="upcoming">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Prossime prenotazioni</p>
+            <h2>Chi usa la Verso</h2>
+          </div>
+          <span class="pill" id="bookingCount">0</span>
+        </div>
+        <div id="bookingList" class="booking-list"></div>
+      </section>
+    </main>
+
+    <dialog id="bookingDialog">
+      <form method="dialog" id="bookingForm" class="booking-form">
+        <button type="button" class="close-button" id="closeDialog" aria-label="Chiudi">×</button>
+        <p class="section-label">Nuova prenotazione</p>
+        <h2 id="dialogDate">Giorno</h2>
+        <input type="hidden" id="bookingDate" />
+        <label>Nome
+          <input id="bookingName" name="name" required maxlength="40" placeholder="Chi prenota?" />
+        </label>
+        <div class="form-row">
+          <label>Da
+            <input id="bookingStart" type="time" required value="08:00" />
+          </label>
+          <label>A
+            <input id="bookingEnd" type="time" required value="12:00" />
+          </label>
+        </div>
+        <label>Motivo
+          <input id="bookingReason" required maxlength="100" placeholder="es. lavoro, spesa, visita" />
+        </label>
+        <button class="button button-primary" type="submit">Conferma prenotazione</button>
+        <p class="form-help">È possibile prenotare fino a tre settimane in anticipo.</p>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

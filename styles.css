@@ -1,0 +1,48 @@
+:root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0b111a; color: #f5f7fb; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 20% 0%, #233750 0, transparent 38%), #0b111a; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.app-shell { width: min(760px, 100%); margin: 0 auto; padding: 28px 18px 56px; }
+.hero { display: flex; justify-content: space-between; align-items: center; padding: 22px 4px 30px; }
+.eyebrow, .section-label { margin: 0 0 7px; color: #82a9d8; text-transform: uppercase; letter-spacing: .13em; font-size: .72rem; font-weight: 700; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 8px; font-size: clamp(2.2rem, 8vw, 4rem); letter-spacing: -.06em; }
+h2 { margin-bottom: 0; font-size: 1.25rem; }
+.subtitle { margin: 0; color: #b7c3d4; }
+.car-badge { display: grid; place-items: center; width: 76px; height: 76px; border: 1px solid #49637f; border-radius: 24px; background: #152335; font-size: 2.8rem; transform: rotate(-3deg); }
+.notice-card, .booking-card { border: 1px solid #2b4058; background: rgba(25, 41, 60, .75); border-radius: 18px; }
+.notice-card { display: flex; gap: 18px; justify-content: space-between; align-items: center; padding: 17px 18px; margin-bottom: 28px; }
+.notice-card p { color: #afbdd0; font-size: .9rem; margin: 5px 0 0; }
+.button { border: 0; border-radius: 12px; padding: 11px 16px; font-weight: 750; white-space: nowrap; }
+.button-light { color: #102033; background: #c8dcf5; }
+.button-primary { width: 100%; color: #06121e; background: #7fc4ff; margin-top: 8px; }
+.toolbar, .section-heading { display: flex; align-items: center; justify-content: space-between; }
+.toolbar { margin: 0 2px 14px; }
+.icon-button { border: 1px solid #38516d; background: #132337; color: #d7e5f6; border-radius: 12px; width: 42px; height: 42px; font-size: 1.7rem; }
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
+.day-card { min-height: 118px; border: 1px solid #263d57; border-radius: 14px; background: #111d2b; padding: 10px 8px; text-align: left; color: #fff; }
+.day-card.today { border-color: #7fc4ff; box-shadow: inset 0 0 0 1px #7fc4ff; }
+.day-card.disabled { opacity: .43; }
+.day-name { color: #8ea5be; font-size: .67rem; text-transform: uppercase; font-weight: 800; }
+.day-number { font-size: 1.25rem; font-weight: 800; margin: 7px 0 10px; }
+.day-booking { border-radius: 8px; padding: 5px; background: #244b6f; font-size: .7rem; line-height: 1.25; }
+.day-empty { color: #6d8197; font-size: .7rem; }
+.upcoming { margin-top: 35px; }
+.pill { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px; background: #203d59; color: #9bd0ff; font-weight: 800; }
+.booking-list { display: grid; gap: 10px; margin-top: 15px; }
+.booking-card { padding: 15px; display: flex; justify-content: space-between; gap: 14px; }
+.booking-date { color: #9bcfff; font-size: .78rem; font-weight: 800; }
+.booking-meta { color: #b7c3d4; font-size: .84rem; margin-top: 5px; }
+.booking-reason { color: #eff5fc; font-weight: 700; margin-top: 5px; }
+.empty-state { color: #8497ad; padding: 20px 0; }
+dialog { width: min(430px, calc(100% - 28px)); border: 1px solid #405d7b; border-radius: 22px; background: #122033; color: #f5f7fb; padding: 0; }
+dialog::backdrop { background: rgba(1, 7, 14, .75); backdrop-filter: blur(5px); }
+.booking-form { position: relative; display: grid; gap: 14px; padding: 25px; }
+.close-button { position: absolute; top: 16px; right: 17px; border: 0; background: transparent; color: #a9bad0; font-size: 1.6rem; }
+label { display: grid; gap: 7px; color: #b6c7d9; font-size: .82rem; font-weight: 700; }
+input { width: 100%; border: 1px solid #38516d; border-radius: 10px; padding: 11px 12px; background: #0c1724; color: #fff; outline: none; }
+input:focus { border-color: #7fc4ff; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-help { margin: 0; color: #8196ad; font-size: .78rem; text-align: center; }
+@media (max-width: 560px) { .app-shell { padding-top: 16px; } .week-grid { gap: 4px; } .day-card { min-height: 96px; padding: 7px 5px; } .day-number { font-size: 1rem; margin: 5px 0 7px; } .day-booking { font-size: .61rem; } .notice-card { align-items: flex-start; flex-direction: column; } .button-light { width: 100%; } }
