@@ -41,8 +41,8 @@ dialog::backdrop { background: rgba(1, 7, 14, .75); backdrop-filter: blur(5px); 
 .booking-form { position: relative; display: grid; gap: 14px; padding: 25px; }
 .close-button { position: absolute; top: 16px; right: 17px; border: 0; background: transparent; color: #a9bad0; font-size: 1.6rem; }
 label { display: grid; gap: 7px; color: #b6c7d9; font-size: .82rem; font-weight: 700; }
-input { width: 100%; border: 1px solid #38516d; border-radius: 10px; padding: 11px 12px; background: #0c1724; color: #fff; outline: none; }
-input:focus { border-color: #7fc4ff; }
+input, select { width: 100%; border: 1px solid #38516d; border-radius: 10px; padding: 11px 12px; background: #0c1724; color: #fff; outline: none; }
+input:focus, select:focus { border-color: #7fc4ff; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .form-help { margin: 0; color: #8196ad; font-size: .78rem; text-align: center; }
 @media (max-width: 560px) { .app-shell { padding-top: 16px; } .week-grid { gap: 4px; } .day-card { min-height: 96px; padding: 7px 5px; } .day-number { font-size: 1rem; margin: 5px 0 7px; } .day-booking { font-size: .61rem; } .notice-card { align-items: flex-start; flex-direction: column; } .button-light { width: 100%; } }
