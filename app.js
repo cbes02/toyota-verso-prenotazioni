@@ -35,6 +35,13 @@ els.form.addEventListener('submit', event => { event.preventDefault(); const dat
 document.querySelector('#closeDialog').addEventListener('click', () => els.dialog.close());
 document.querySelector('#previousWeek').addEventListener('click', () => { if (weekOffset > 0) { weekOffset -= 1; render(); } });
 document.querySelector('#nextWeek').addEventListener('click', () => { if (weekOffset < 3) { weekOffset += 1; render(); } });
-document.querySelector('#enableNotifications').addEventListener('click', async () => { if (!('Notification' in window)) return alert('Questo browser non supporta le notifiche.'); const permission = await Notification.requestPermission(); if (permission === 'granted') { new Notification('Verso Family', { body: 'Notifiche attivate: riceverai gli aggiornamenti della famiglia.' }); els.notice.remove(); } });
+document.querySelector('#enableNotifications').addEventListener('click', async () => {
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (isIos && !isStandalone) return alert('Su iPhone le notifiche funzionano dopo l’installazione: premi Condividi → Aggiungi alla schermata Home, poi apri Verso Family dalla nuova icona e riprova.');
+  if (!('Notification' in window)) return alert('Le notifiche non sono disponibili in questo browser. Apri Verso Family dalla sua icona sulla schermata Home.');
+  const permission = await Notification.requestPermission();
+  if (permission === 'granted') { new Notification('Verso Family', { body: 'Notifiche attivate: riceverai gli aggiornamenti della famiglia.' }); els.notice.remove(); }
+});
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
 render();
