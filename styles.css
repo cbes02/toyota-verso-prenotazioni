@@ -20,14 +20,19 @@ h2 { margin-bottom: 0; font-size: 1.25rem; }
 .toolbar, .section-heading { display: flex; align-items: center; justify-content: space-between; }
 .toolbar { margin: 0 2px 14px; }
 .icon-button { border: 1px solid #38516d; background: #132337; color: #d7e5f6; border-radius: 12px; width: 42px; height: 42px; font-size: 1.7rem; }
-.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
-.day-card { min-height: 118px; border: 1px solid #263d57; border-radius: 14px; background: #111d2b; padding: 10px 8px; text-align: left; color: #fff; }
-.day-card.today { border-color: #7fc4ff; box-shadow: inset 0 0 0 1px #7fc4ff; }
-.day-card.disabled { opacity: .43; }
-.day-name { color: #8ea5be; font-size: .67rem; text-transform: uppercase; font-weight: 800; }
-.day-number { font-size: 1.25rem; font-weight: 800; margin: 7px 0 10px; }
-.day-booking { border-radius: 8px; padding: 5px; background: #244b6f; font-size: .7rem; line-height: 1.25; }
-.day-empty { color: #6d8197; font-size: .7rem; }
+.date-picker-card { display: grid; gap: 8px; padding: 16px; border: 1px solid #2b4058; background: rgba(25, 41, 60, .75); border-radius: 18px; }
+.date-picker-card label { color: #9fc2e6; text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; }
+.date-picker-card input { font-size: 1.05rem; font-weight: 750; }
+.date-picker-card p { margin: 0; color: #8196ad; font-size: .78rem; }
+.selected-day { margin-top: 16px; padding: 20px; border: 1px solid #38516d; border-radius: 18px; background: #111d2b; }
+.selected-day-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.selected-day-header h3 { margin: 0; text-transform: capitalize; font-size: 1.35rem; }
+.selected-day-header span { color: #9fc2e6; font-size: .8rem; }
+.day-bookings { display: grid; gap: 10px; }
+.day-booking { border-radius: 11px; padding: 12px; background: #244b6f; line-height: 1.35; }
+.day-booking strong { font-size: .98rem; }
+.day-booking-meta { color: #c7d9ed; font-size: .84rem; margin-top: 4px; }
+.day-empty { color: #8497ad; padding: 8px 0; }
 .upcoming { margin-top: 35px; }
 .pill { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px; background: #203d59; color: #9bd0ff; font-weight: 800; }
 .booking-list { display: grid; gap: 10px; margin-top: 15px; }
@@ -45,4 +50,4 @@ input, select { width: 100%; border: 1px solid #38516d; border-radius: 10px; pad
 input:focus, select:focus { border-color: #7fc4ff; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .form-help { margin: 0; color: #8196ad; font-size: .78rem; text-align: center; }
-@media (max-width: 560px) { .app-shell { padding-top: 16px; } .week-grid { gap: 4px; } .day-card { min-height: 96px; padding: 7px 5px; } .day-number { font-size: 1rem; margin: 5px 0 7px; } .day-booking { font-size: .61rem; } .notice-card { align-items: flex-start; flex-direction: column; } .button-light { width: 100%; } }
+@media (max-width: 560px) { .app-shell { padding-top: 16px; } .notice-card { align-items: flex-start; flex-direction: column; } .button-light { width: 100%; } }

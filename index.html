@@ -30,15 +30,21 @@
       </section>
 
       <section class="toolbar">
-        <button class="icon-button" id="previousWeek" aria-label="Settimana precedente">‹</button>
+        <button class="icon-button" id="previousDay" aria-label="Giorno precedente">‹</button>
         <div>
           <p class="section-label">Calendario</p>
-          <h2 id="weekTitle">Questa settimana</h2>
+          <h2 id="dayTitle">Giorno selezionato</h2>
         </div>
-        <button class="icon-button" id="nextWeek" aria-label="Settimana successiva">›</button>
+        <button class="icon-button" id="nextDay" aria-label="Giorno successivo">›</button>
       </section>
 
-      <section class="week-grid" id="weekGrid" aria-live="polite"></section>
+      <section class="date-picker-card">
+        <label for="dayPicker">Scegli un giorno</label>
+        <input id="dayPicker" type="date" />
+        <p id="dateRangeHelp">Puoi prenotare fino a tre settimane in anticipo.</p>
+      </section>
+
+      <section class="selected-day" id="selectedDay" aria-live="polite"></section>
 
       <section class="upcoming">
         <div class="section-heading">
