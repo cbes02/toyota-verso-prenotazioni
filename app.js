@@ -15,6 +15,7 @@ const iso = date => date.toISOString().slice(0, 10);
 const dateFromIso = value => new Date(`${value}T12:00:00`);
 let selectedDate = iso(new Date());
 const formatDate = value => dateFromIso(value).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+const formatTime = value => String(value || '').slice(0, 5);
 const minDate = () => { const d = new Date(); d.setHours(12, 0, 0, 0); return d; };
 const maxDate = () => { const d = minDate(); d.setDate(d.getDate() + 21); return d; };
 const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
@@ -44,11 +45,12 @@ function render() {
   const day = dateFromIso(selectedDate); const dayBookings = bookings.filter(item => item.date === selectedDate).sort((a, b) => a.start.localeCompare(b.start));
   els.title.textContent = day.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
   els.picker.value = selectedDate; els.picker.min = iso(minDate()); els.picker.max = iso(maxDate());
-  els.selectedDay.innerHTML = `<div class="selected-day-header"><div><p class="section-label">Toyota Verso</p><h3>${formatDate(selectedDate)}</h3></div><span>${dayBookings.length ? `${dayBookings.length} prenotazioni` : 'libera'}</span></div>${dayBookings.length ? `<div class="day-bookings">${dayBookings.map(item => `<article class="day-booking"><strong>${escapeHtml(item.name)}</strong><div class="day-booking-meta">${item.start}–${item.end} · ${escapeHtml(item.reason)}</div></article>`).join('')}</div>` : '<p class="day-empty">Nessuna prenotazione. Puoi prenotare questo giorno.</p>'}<button class="button button-primary" id="addBookingForDay" type="button">Prenota questo giorno</button>`;
+  const bookingLabel = dayBookings.length === 1 ? '1 prenotazione' : `${dayBookings.length} prenotazioni`;
+  els.selectedDay.innerHTML = `<div class="selected-day-header"><div><p class="section-label">Toyota Verso</p><h3>${formatDate(selectedDate)}</h3></div><span>${dayBookings.length ? bookingLabel : 'libera'}</span></div>${dayBookings.length ? `<div class="day-bookings">${dayBookings.map(item => `<article class="day-booking"><strong>${escapeHtml(item.name)}</strong><div class="day-booking-meta">${formatTime(item.start)}–${formatTime(item.end)} · ${escapeHtml(item.reason)}</div></article>`).join('')}</div>` : '<p class="day-empty">Nessuna prenotazione. Puoi prenotare questo giorno.</p>'}<button class="button button-primary" id="addBookingForDay" type="button">Prenota questo giorno</button>`;
   document.querySelector('#addBookingForDay').addEventListener('click', () => openDialog(selectedDate));
   const upcoming = sortedBookings().filter(item => dateFromIso(item.date) >= new Date(new Date().setHours(0, 0, 0, 0)));
   els.count.textContent = upcoming.length;
-  els.list.innerHTML = upcoming.length ? upcoming.map(item => `<article class="booking-card"><div><div class="booking-date">${formatDate(item.date)}</div><div class="booking-reason">${escapeHtml(item.reason)}</div><div class="booking-meta">${item.start}–${item.end} · prenotata da ${escapeHtml(item.name)}</div></div></article>`).join('') : '<p class="empty-state">Nessuna prenotazione in programma.</p>';
+  els.list.innerHTML = upcoming.length ? upcoming.map(item => `<article class="booking-card"><div><div class="booking-date">${formatDate(item.date)}</div><div class="booking-reason">${escapeHtml(item.reason)}</div><div class="booking-meta">${formatTime(item.start)}–${formatTime(item.end)} · prenotata da ${escapeHtml(item.name)}</div></div></article>`).join('') : '<p class="empty-state">Nessuna prenotazione in programma.</p>';
 }
 function escapeHtml(value) { return value.replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;' }[char])); }
 function openDialog(date) { els.form.reset(); els.date.value = date; els.dialogDate.textContent = formatDate(date); els.dialog.showModal(); }
