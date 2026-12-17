@@ -4,6 +4,13 @@ body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 20% 0
 button, input { font: inherit; }
 button { cursor: pointer; }
 .app-shell { width: min(760px, 100%); margin: 0 auto; padding: 28px clamp(16px, 4vw, 32px) 56px; overflow-x: hidden; }
+.login-screen { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.login-panel { width: min(430px, 100%); padding: 34px 28px; border: 1px solid #38516d; border-radius: 24px; background: rgba(17, 29, 43, .9); box-shadow: 0 24px 70px rgba(0,0,0,.24); text-align: center; }
+.login-panel .car-badge { margin: 0 auto 24px; }
+.login-panel h1 { margin-bottom: 8px; }
+.login-form { display: grid; gap: 14px; margin-top: 28px; text-align: left; }
+.login-form .button { margin-top: 4px; }
+.login-error { margin: 0; color: #ffb9b9; font-size: .86rem; text-align: center; }
 .hero { display: flex; justify-content: space-between; align-items: center; padding: 22px 4px 30px; }
 .eyebrow, .section-label { margin: 0 0 7px; color: #82a9d8; text-transform: uppercase; letter-spacing: .13em; font-size: .72rem; font-weight: 700; }
 h1, h2, p { margin-top: 0; }
@@ -18,6 +25,7 @@ h2 { margin-bottom: 0; font-size: 1.25rem; }
 .button-light { color: #102033; background: #c8dcf5; }
 .button-primary { width: 100%; color: #06121e; background: #7fc4ff; margin-top: 8px; }
 .button-quiet { padding: 0; color: #9fc2e6; background: transparent; font-size: .78rem; }
+.header-logout { align-self: flex-start; margin-left: 8px; }
 .identity-card { display: grid; gap: 12px; margin-bottom: 28px; padding: 17px 18px; border: 1px solid #2b4058; border-radius: 18px; background: rgba(25, 41, 60, .75); }
 .identity-form { display: grid; grid-template-columns: 1fr 90px auto; gap: 8px; align-items: center; }
 .identity-form .button { padding-inline: 14px; }
@@ -60,10 +68,11 @@ input:focus, select:focus { border-color: #7fc4ff; }
 .form-help { margin: 0; color: #8196ad; font-size: .78rem; text-align: center; }
 @media (max-width: 560px) {
   .app-shell { padding-top: 16px; padding-bottom: 40px; }
-  .hero { padding: 16px 0 24px; gap: 14px; }
+  .hero { padding: 16px 0 24px; gap: 10px; }
   .hero-copy { min-width: 0; }
   .hero h1 { font-size: clamp(2rem, 10vw, 2.8rem); }
   .car-badge { flex: 0 0 58px; width: 58px; height: 58px; font-size: 2rem; border-radius: 18px; }
+  .header-logout { font-size: .72rem; }
   .notice-card { align-items: flex-start; flex-direction: column; margin-bottom: 24px; }
   .button-light { width: 100%; }
   .identity-form { grid-template-columns: 1fr 82px; }

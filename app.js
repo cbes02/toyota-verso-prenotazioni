@@ -2,16 +2,17 @@ const DAY_NAMES = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
 const STORAGE_KEY = 'verso-family-bookings-v1';
 const SUPABASE_URL = 'https://zzddtbiqjggthqoajxkv.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_uoHHOz7Am1a0TkACmE1S1g_oyt45276';
+const VAPID_PUBLIC_KEY = 'BFev6Ii26D2XcuPTJvTdGOD0pr42R67G932NIQCLGplN-XUp-J_w7HNtREAHG072LubemK0YLSbDOw8BTuKz57s';
 const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
 let bookings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 let syncReady = false;
-let currentMember = sessionStorage.getItem('verso-member') || '';
-let currentPin = sessionStorage.getItem('verso-pin') || '';
+let currentMember = '';
+let currentPin = '';
 
 const els = {
   selectedDay: document.querySelector('#selectedDay'), picker: document.querySelector('#dayPicker'), title: document.querySelector('#dayTitle'), list: document.querySelector('#bookingList'), count: document.querySelector('#bookingCount'),
   dialog: document.querySelector('#bookingDialog'), form: document.querySelector('#bookingForm'), date: document.querySelector('#bookingDate'), dialogDate: document.querySelector('#dialogDate'),
-  name: document.querySelector('#bookingName'), start: document.querySelector('#bookingStart'), end: document.querySelector('#bookingEnd'), reason: document.querySelector('#bookingReason'), notice: document.querySelector('#notificationCard'), identityCard: document.querySelector('#identityCard'), identityStatus: document.querySelector('#identityStatus'), identityName: document.querySelector('#identityName'), identityPin: document.querySelector('#identityPin'), loginButton: document.querySelector('#loginButton'), logoutButton: document.querySelector('#logoutButton')
+  name: document.querySelector('#bookingName'), start: document.querySelector('#bookingStart'), end: document.querySelector('#bookingEnd'), reason: document.querySelector('#bookingReason'), notice: document.querySelector('#notificationCard'), loginScreen: document.querySelector('#loginScreen'), appScreen: document.querySelector('#appScreen'), identityName: document.querySelector('#identityName'), identityPin: document.querySelector('#identityPin'), loginButton: document.querySelector('#loginButton'), loginError: document.querySelector('#loginError'), logoutButton: document.querySelector('#logoutButton')
 };
 const iso = date => date.toISOString().slice(0, 10);
 const dateFromIso = value => new Date(`${value}T12:00:00`);
@@ -42,29 +43,33 @@ async function loadSharedBookings() {
 function showBookingNotification(item) {
   if (Notification.permission === 'granted') new Notification('Nuova prenotazione Verso', { body: `${item.name} · ${formatDate(item.date)} · ${item.start}–${item.end}\n${item.reason}` });
 }
+function urlBase64ToUint8Array(value) {
+  const padding = '='.repeat((4 - value.length % 4) % 4);
+  const base64 = (value + padding).replace(/-/g, '+').replace(/_/g, '/');
+  return Uint8Array.from(atob(base64), char => char.charCodeAt(0));
+}
 function renderIdentity() {
   const loggedIn = Boolean(currentMember && currentPin);
-  els.identityStatus.textContent = loggedIn ? `Accesso effettuato come ${currentMember}` : 'Accedi per prenotare o cancellare';
-  els.identityName.value = currentMember || '';
-  els.identityName.disabled = loggedIn;
-  els.identityPin.value = loggedIn ? '••••' : '';
-  els.identityPin.disabled = loggedIn;
-  els.loginButton.hidden = loggedIn;
-  els.logoutButton.hidden = !loggedIn;
+  els.loginScreen.hidden = loggedIn;
+  els.appScreen.hidden = !loggedIn;
   els.name.value = currentMember || '';
-  render();
+  if (loggedIn) render();
 }
 async function login() {
   const name = els.identityName.value;
   const pin = els.identityPin.value.trim();
-  if (!name || !/^\d{4,6}$/.test(pin)) return alert('Scegli il nome e inserisci un PIN di 4–6 cifre.');
+  els.loginError.hidden = true;
+  if (!name || !/^\d{4,6}$/.test(pin)) { els.loginError.textContent = 'Scegli il nome e inserisci un PIN valido.'; els.loginError.hidden = false; return; }
+  els.loginButton.disabled = true;
   const { data, error } = await supabaseClient.rpc('verify_family_pin', { p_name: name, p_pin: pin });
-  if (error || data !== name) return alert('Nome o PIN non validi.');
+  els.loginButton.disabled = false;
+  if (error || data !== name) { els.loginError.textContent = 'Nome o PIN non validi.'; els.loginError.hidden = false; return; }
   currentMember = name; currentPin = pin;
   sessionStorage.setItem('verso-member', currentMember); sessionStorage.setItem('verso-pin', currentPin);
+  els.identityPin.value = '';
   renderIdentity();
 }
-function logout() { currentMember = ''; currentPin = ''; sessionStorage.removeItem('verso-member'); sessionStorage.removeItem('verso-pin'); renderIdentity(); }
+function logout() { currentMember = ''; currentPin = ''; sessionStorage.removeItem('verso-member'); sessionStorage.removeItem('verso-pin'); els.identityName.value = ''; els.identityPin.value = ''; renderIdentity(); }
 async function deleteBooking(id) {
   if (!currentMember || !currentPin) return alert('Accedi prima di cancellare una prenotazione.');
   if (!confirm('Vuoi cancellare questa prenotazione?')) return;
@@ -98,8 +103,21 @@ document.querySelector('#enableNotifications').addEventListener('click', async (
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   if (isIos && !isStandalone) return alert('Su iPhone le notifiche funzionano dopo l’installazione: premi Condividi → Aggiungi alla schermata Home, poi apri Verso Family dalla nuova icona e riprova.');
   if (!('Notification' in window)) return alert('Le notifiche non sono disponibili in questo browser. Apri Verso Family dalla sua icona sulla schermata Home.');
+  if (!currentMember || !currentPin) return alert('Accedi prima con il tuo PIN.');
   const permission = await Notification.requestPermission();
-  if (permission === 'granted') { new Notification('Verso Family', { body: 'Notifiche attivate: riceverai gli aggiornamenti della famiglia.' }); els.notice.remove(); }
+  if (permission !== 'granted') return;
+  try {
+    const registration = await navigator.serviceWorker.ready;
+    const subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY) });
+    const json = subscription.toJSON();
+    const { error } = await supabaseClient.rpc('save_push_subscription', { p_name: currentMember, p_pin: currentPin, p_endpoint: json.endpoint, p_p256dh: json.keys.p256dh, p_auth: json.keys.auth });
+    if (error) return alert('Notifiche non salvate: riprova tra poco.');
+    await registration.showNotification('Verso Family', { body: 'Notifiche attivate: riceverai gli aggiornamenti della famiglia.', icon: './icon.svg', badge: './icon.svg' });
+    els.notice.remove();
+  } catch (error) {
+    console.warn('Web Push non disponibile:', error);
+    alert('Questo browser non ha completato l’attivazione delle notifiche. Riprova dalla schermata Home.');
+  }
 });
 els.loginButton.addEventListener('click', login);
 els.logoutButton.addEventListener('click', logout);
