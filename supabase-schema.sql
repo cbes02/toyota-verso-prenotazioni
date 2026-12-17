@@ -22,3 +22,57 @@ create policy "family can create bookings"
   with check (true);
 
 alter publication supabase_realtime add table public.bookings;
+
+create extension if not exists pgcrypto with schema extensions;
+
+create table if not exists public.family_members (
+  name text primary key check (name in ('mamma', 'papà', 'giacomo', 'chiara')),
+  pin_hash text not null
+);
+
+insert into public.family_members (name, pin_hash) values
+  ('mamma', extensions.crypt('0306', extensions.gen_salt('bf'))),
+  ('papà', extensions.crypt('2606', extensions.gen_salt('bf'))),
+  ('giacomo', extensions.crypt('2202', extensions.gen_salt('bf'))),
+  ('chiara', extensions.crypt('1509', extensions.gen_salt('bf')))
+on conflict (name) do update set pin_hash = excluded.pin_hash;
+
+alter table public.family_members enable row level security;
+revoke all on public.family_members from anon, authenticated;
+revoke insert, update, delete on public.bookings from anon, authenticated;
+
+create or replace function public.verify_family_pin(p_name text, p_pin text)
+returns text language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if exists (select 1 from public.family_members where name = p_name and pin_hash = extensions.crypt(p_pin, pin_hash)) then
+    return p_name;
+  end if;
+  return null;
+end;
+$$;
+
+create or replace function public.create_booking(p_name text, p_pin text, p_date date, p_start time, p_end time, p_reason text)
+returns public.bookings language plpgsql security definer set search_path = public, extensions as $$
+declare result public.bookings;
+begin
+  if public.verify_family_pin(p_name, p_pin) is null then raise exception 'PIN non valido'; end if;
+  if p_end <= p_start then raise exception 'Orario non valido'; end if;
+  if exists (select 1 from public.bookings where date = p_date and p_start < "end" and p_end > start) then raise exception 'Orario sovrapposto'; end if;
+  insert into public.bookings (date, name, start, "end", reason) values (p_date, p_name, p_start, p_end, p_reason) returning * into result;
+  return result;
+end;
+$$;
+
+create or replace function public.delete_booking(p_id bigint, p_name text, p_pin text)
+returns boolean language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if public.verify_family_pin(p_name, p_pin) is null then raise exception 'PIN non valido'; end if;
+  delete from public.bookings where id = p_id and name = p_name;
+  if not found then raise exception 'Eliminazione non autorizzata'; end if;
+  return true;
+end;
+$$;
+
+grant execute on function public.verify_family_pin(text, text) to anon, authenticated;
+grant execute on function public.create_booking(text, text, date, time, time, text) to anon, authenticated;
+grant execute on function public.delete_booking(bigint, text, text) to anon, authenticated;

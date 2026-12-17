@@ -17,6 +17,10 @@ h2 { margin-bottom: 0; font-size: 1.25rem; }
 .button { border: 0; border-radius: 12px; padding: 11px 16px; font-weight: 750; white-space: nowrap; }
 .button-light { color: #102033; background: #c8dcf5; }
 .button-primary { width: 100%; color: #06121e; background: #7fc4ff; margin-top: 8px; }
+.button-quiet { padding: 0; color: #9fc2e6; background: transparent; font-size: .78rem; }
+.identity-card { display: grid; gap: 12px; margin-bottom: 28px; padding: 17px 18px; border: 1px solid #2b4058; border-radius: 18px; background: rgba(25, 41, 60, .75); }
+.identity-form { display: grid; grid-template-columns: 1fr 90px auto; gap: 8px; align-items: center; }
+.identity-form .button { padding-inline: 14px; }
 .toolbar, .section-heading { display: flex; align-items: center; justify-content: space-between; }
 .toolbar { margin: 0 2px 14px; gap: 12px; }
 .toolbar > div { min-width: 0; flex: 1; text-align: center; }
@@ -32,7 +36,7 @@ h2 { margin-bottom: 0; font-size: 1.25rem; }
 .selected-day-header h3 { margin: 0; text-transform: capitalize; font-size: clamp(1.12rem, 5vw, 1.35rem); line-height: 1.15; }
 .selected-day-header span { flex: 0 0 auto; color: #9fc2e6; font-size: .82rem; text-align: right; white-space: nowrap; }
 .day-bookings { display: grid; gap: 10px; }
-.day-booking { border-radius: 11px; padding: 12px; background: #244b6f; line-height: 1.35; }
+.day-booking { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-radius: 11px; padding: 12px; background: #244b6f; line-height: 1.35; }
 .day-booking strong { font-size: .98rem; }
 .day-booking-meta { color: #c7d9ed; font-size: .84rem; margin-top: 4px; }
 .day-empty { color: #8497ad; padding: 8px 0; }
@@ -40,6 +44,7 @@ h2 { margin-bottom: 0; font-size: 1.25rem; }
 .pill { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px; background: #203d59; color: #9bd0ff; font-weight: 800; }
 .booking-list { display: grid; gap: 10px; margin-top: 15px; }
 .booking-card { padding: 15px; display: flex; justify-content: space-between; gap: 14px; }
+.delete-button { flex: 0 0 auto; align-self: center; border: 1px solid rgba(255,255,255,.25); border-radius: 9px; padding: 7px 9px; color: #f5d4d4; background: rgba(70, 25, 35, .55); font-size: .72rem; font-weight: 750; }
 .booking-date { color: #9bcfff; font-size: .78rem; font-weight: 800; }
 .booking-meta { color: #b7c3d4; font-size: .84rem; margin-top: 5px; }
 .booking-reason { color: #eff5fc; font-weight: 700; margin-top: 5px; }
@@ -61,6 +66,8 @@ input:focus, select:focus { border-color: #7fc4ff; }
   .car-badge { flex: 0 0 58px; width: 58px; height: 58px; font-size: 2rem; border-radius: 18px; }
   .notice-card { align-items: flex-start; flex-direction: column; margin-bottom: 24px; }
   .button-light { width: 100%; }
+  .identity-form { grid-template-columns: 1fr 82px; }
+  .identity-form .button { grid-column: 1 / -1; width: 100%; }
   .date-picker-card, .selected-day { padding: 16px; }
   .selected-day-header { gap: 10px; }
   .selected-day-header span { font-size: .76rem; }
